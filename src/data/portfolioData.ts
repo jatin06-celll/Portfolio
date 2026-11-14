@@ -2,21 +2,21 @@ export const portfolioData = {
   resumeUrl: "/resume.pdf", // Place your resume PDF in the public folder and name it resume.pdf
   hero: {
     name: "Jatin Pathak",
-    headline: "Backend Developer | Cybersecurity & AI Enthusiast",
-    description: "I build secure scalable backend systems, real-time applications, and cybersecurity-focused software using Node.js, TypeScript, MongoDB, and modern web technologies.",
-    status: "● Open to Software Development Opportunities",
+    headline: "Backend Developer | Cybersecurity & AI",
+    description: "I engineer secure, scalable backend architectures, intelligent AI/GenAI workflows, and cybersecurity-focused systems using Node.js, TypeScript, MongoDB, and modern cloud infrastructure.",
+    status: "● Open to Backend / SDE roles (2027 graduate)",
   },
   about: {
-    text: "I am an Electronics & Telecommunication engineering student at Thakur College of Engineering and Technology, Mumbai, with hands-on experience in backend, full-stack, AI/GenAI, and cloud development. Skilled in Node.js, Express.js, React, and MongoDB, with practical exposure to LLMs, RAG, and AWS. Through my internship at Bluestock Fintech and various hands-on projects, I focus on building secure, scalable applications and applying software, AI, and cloud technologies to real-world problems.",
+    text: "I am an Electronics & Telecommunication engineering student at Thakur College of Engineering and Technology, Mumbai, focused on backend engineering and cybersecurity. Skilled in Node.js, Express.js, React, and MongoDB, with practical exposure to LLMs, RAG, AWS, and Azure. Through a backend developer internship at Bluestock Fintech and projects spanning a stateful DPI firewall, a transactional money-transfer API, and an encryption platform, I focus on building secure, scalable backend architectures and resilient systems.",
   },
   skills: {
-    languages: ["C++", "TypeScript", "JavaScript", "Python (Basics)"],
+    languages: ["C++", "TypeScript", "JavaScript", "Python"],
     aiGenAi: ["LLMs", "RAG", "LangChain", "Prompt Engineering", "Tool Calling"],
-    web: ["HTML", "CSS", "Tailwind CSS", "React(Intermediate)", "Node.js", "Express.js"],
+    web: ["HTML", "CSS", "Tailwind CSS", "React(Intermediate)", "Node.js", "Express.js", "FastAPI", "JWT", "Authentication & Authorization"],
     databases: ["PostgreSQL", "MongoDB", "MySQL(Basics)"],
-    cloudDevOps: ["AWS (EC2, S3, IAM)", "Docker", "GitHub Actions"],
-    tools: ["Cursor", "Antigravity", "Git", "GitHub", "Postman", "VS Code"],
-    core: ["REST APIs", "DBMS", "CN"],
+    cloudDevOps: ["AWS (EC2, S3, IAM)", "Azure (VMs, Load Balancer, VNet)", "Docker", "GitHub Actions"],
+    tools: ["AI-assisted dev tools (Cursor, Antigravity, CodeX)", "Git", "GitHub", "Postman", "VS Code"],
+    core: ["REST APIs", "DBMS", "Computer Networks"],
   },
   experience: [
     {
@@ -25,11 +25,9 @@ export const portfolioData = {
       company: "Bluestock Fintech",
       duration: "2 Months",
       points: [
-        "Developed backend services using Node.js, Express.js, and MongoDB for contact forms, early-access registrations, and dashboard data.",
-        "Built 5+ REST APIs for contact submissions, subscriptions, and dashboard functionality.",
-        "Implemented input validation, error handling, and duplicate email checks.",
-        "Tested and debugged APIs using Postman.",
-        "Managed code using Git/GitHub."
+        "Built 5+ REST APIs for authentication, contact submissions, subscriptions, and dashboard functionality using Node.js, Express.js, and MongoDB.",
+        "Implemented input validation, error handling, and duplicate-email checks across all endpoints.",
+        "Tested and debugged APIs with Postman; managed code versions with Git/GitHub."
       ]
     }
   ],
@@ -151,7 +149,7 @@ export const portfolioData = {
     location: "Mumbai, India",
     degree: "B.E. in Electronics & Telecommunication",
     period: "2023–2027",
-    cgpa: "7.92"
+    cgpa: "7.91"
   },
   extracurricular: [
     {

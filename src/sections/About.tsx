@@ -43,9 +43,9 @@ export const About: React.FC = () => {
                 <p><span className="text-accent">~</span> $ whoami</p>
                 <p className="text-white">jatin_pathak</p>
                 <p><span className="text-accent">~</span> $ cat current_focus.txt</p>
-                <p className="text-white">Backend Systems, AI/GenAI (LLMs, RAG), Cloud & APIs</p>
+                <p className="text-white">Backend Systems, Cybersecurity, Cloud & AI</p>
                 <p><span className="text-accent">~</span> $ uptime</p>
-                <p className="text-white">B.E. Student (2023-2027) | CGPA: 7.92</p>
+                <p className="text-white">B.E. Student (2023-2027) | CGPA: {portfolioData.education.cgpa}</p>
               </div>
             </div>
           </motion.div>
