@@ -9,10 +9,12 @@ import { Education } from './sections/Education';
 import { Resume } from './sections/Resume';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
+import { CustomCursor } from './components/CustomCursor';
 
 function App() {
   return (
     <div className="bg-dark min-h-screen">
+      <CustomCursor />
       <Navbar />
       <main>
         <Hero />
