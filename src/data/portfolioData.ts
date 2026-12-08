@@ -2,7 +2,7 @@ export const portfolioData = {
   resumeUrl: "/resume.pdf", // Place your resume PDF in the public folder and name it resume.pdf
   hero: {
     name: "Jatin Pathak",
-    headline: "Full-Stack (Backend) Developer | AI & Cybersecurity",
+    headline: "Full-Stack (Backend) Developer | AI & Cloud",
     description: "I engineer secure, scalable backend architectures, intelligent AI/GenAI workflows, and cybersecurity-focused systems using Node.js, TypeScript, MongoDB, and modern cloud infrastructure.",
     status: "● Open to Backend / SDE roles (2027 graduate)",
   },
