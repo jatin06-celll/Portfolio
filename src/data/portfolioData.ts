@@ -111,7 +111,7 @@ export const portfolioData = {
     },
     {
       id: "dsabot",
-      title: "DSA Bot RAG",
+      title: "DSA Bot",
       shortDescription: "A Retrieval-Augmented Generation application for DSA learning, using Google Gemini and Pinecone vector database.",
       description: "A Node.js Retrieval-Augmented Generation (RAG) application using Google Gemini, LangChain, and Pinecone vector database. It supports parsing PDF files, indexing content into Pinecone, and querying the knowledge base via a CLI for intelligent DSA-related answers.",
       stack: ["Node.js", "LangChain", "Google Gemini", "Pinecone", "JavaScript"],
