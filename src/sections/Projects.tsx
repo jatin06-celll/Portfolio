@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SectionHeader } from '../components/SectionHeader';
 import { ProjectModal } from '../components/ProjectModal';
 import { portfolioData } from '../data/portfolioData';
-import { ExternalLink, Network, Lock, ShieldAlert, Cpu, ChevronLeft, ChevronRight, Brain, BookOpen } from 'lucide-react';
+import { ExternalLink, Network, Mail, ShieldAlert, Cpu, ChevronLeft, ChevronRight, Brain, BookOpen } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
 const PROJECTS_PER_PAGE = 2;
@@ -18,7 +18,7 @@ export const Projects: React.FC = () => {
   const getProjectIcon = (id: string) => {
     switch (id) {
       case 'dpi': return <Network size={32} className="text-accent" />;
-      case 'vault': return <Lock size={32} className="text-accent" />;
+      case 'boxtracker': return <Mail size={32} className="text-accent" />;
       case 'ciphershield': return <ShieldAlert size={32} className="text-accent" />;
       case 'socketchess': return <Cpu size={32} className="text-accent" />;
       case 'dsabot': return <Brain size={32} className="text-accent" />;

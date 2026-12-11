@@ -7,7 +7,7 @@ export const portfolioData = {
     status: "● Open to Backend / SDE roles (2027 graduate)",
   },
   about: {
-    text: "I am an Electronics & Telecommunication engineering student at Thakur College of Engineering and Technology, Mumbai, focused on backend engineering and cybersecurity. Skilled in Node.js, Express.js, React, and MongoDB, with practical exposure to LLMs, RAG, AWS, and Azure. Through a backend developer internship at Bluestock Fintech and projects spanning a stateful DPI firewall, a transactional money-transfer API, and an encryption platform, I focus on building secure, scalable backend architectures and resilient systems.",
+    text: "I am an Electronics & Telecommunication engineering student at Thakur College of Engineering and Technology, Mumbai, with hands-on experience in backend, full-stack, AI/GenAI, and cloud development. Skilled in Node.js, Express.js, FastAPI, React, and MongoDB, with practical exposure to LLMs, RAG, AWS, and Azure. Through an SDE internship at Bluestock Fintech and projects spanning a stateful DPI firewall, an email tracking & intelligence SaaS (BoxTracker), and an encryption platform (CipherShield AI), I focus on building secure, scalable applications and applying software, AI, and cloud technologies to real-world problems.",
   },
   skills: {
     languages: ["C++", "TypeScript", "JavaScript", "Python"],
@@ -21,13 +21,14 @@ export const portfolioData = {
   experience: [
     {
       id: "bluestock",
-      role: "Backend Developer Intern",
+      role: "Software Development Engineer (SDE) Intern",
       company: "Bluestock Fintech",
       duration: "2 Months",
       points: [
-        "Built 5+ REST APIs for authentication, contact submissions, subscriptions, and dashboard functionality using Node.js, Express.js, and MongoDB.",
-        "Implemented input validation, error handling, and duplicate-email checks across all endpoints.",
-        "Tested and debugged APIs with Postman; managed code versions with Git/GitHub."
+        "Developed robust backend services using Node.js, Express.js, and MongoDB, implementing user authentication, contact form submissions, and early-access registration flows.",
+        "Engineered and deployed 5+ RESTful API endpoints for authentication, contact forms, and subscription management, ensuring smooth data flow.",
+        "Implemented comprehensive input validation, error handling, and duplicate email checks to maintain reliable API operations and high data integrity.",
+        "Tested and debugged APIs using Postman and managed code versions with Git/GitHub to ensure code quality and efficient change tracking."
       ]
     }
   ],
@@ -51,23 +52,23 @@ export const portfolioData = {
       liveUrl: "",
     },
     {
-      id: "vault",
-      title: "Vault Backend",
-      shortDescription: "A secure money transfer backend implementing a structured transaction workflow with balance validation.",
-      description: "A secure money transfer backend implementing a structured transaction workflow with balance validation, transaction tracking, and automatic rollback. It ensures atomicity and consistency of financial operations using MongoDB transactions.",
-      stack: ["Node.js", "Express.js", "MongoDB", "JWT", "Nodemailer"],
+      id: "boxtracker",
+      title: "BoxTracker",
+      shortDescription: "A multi-user email tracking and intelligence SaaS platform with Gmail OAuth, custom SMTP, and AI outreach.",
+      description: "A multi-user email tracking and intelligence SaaS platform built with the MERN stack. Enables users to connect Gmail (OAuth 2.0) and custom SMTP accounts, send tracked emails with per-recipient open pixels and safe click-redirect links, classify human vs. scanner engagement, and draft outreach with AI assistance.",
+      stack: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Gemini AI"],
       features: [
-        "RESTful APIs",
-        "10-step transaction workflow",
-        "Balance validation",
-        "Transaction tracking",
-        "Automatic rollback",
-        "JWT authentication",
-        "MongoDB transactions",
-        "Email notifications using Nodemailer"
+        "Multi-user JWT + rotating refresh-token & CSRF auth",
+        "Gmail OAuth 2.0 & AES-256-GCM encrypted custom SMTP",
+        "Per-recipient 1x1 open pixel & SSRF-safe click tracking",
+        "Human vs. proxy/scanner engagement classification",
+        "Real-time analytics dashboard with IST daily trends",
+        "AI email writer, rewriter & reply sentiment analysis",
+        "Tenant-isolated queries & NoSQL/rate-limit hardening",
+        "Vitest, Supertest & Testing Library test suites"
       ],
-      github: "https://github.com/jatin06-celll/Backend-BankTran",
-      liveUrl: "",
+      github: "https://github.com/jatin06-celll/BoxTracker",
+      liveUrl: "https://boxtracker-client.vercel.app",
     },
     {
       id: "ciphershield",
