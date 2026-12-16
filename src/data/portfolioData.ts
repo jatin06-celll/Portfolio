@@ -56,7 +56,7 @@ export const portfolioData = {
       title: "BoxTracker",
       shortDescription: "A multi-user email tracking and intelligence SaaS platform with Gmail OAuth, custom SMTP, and AI outreach.",
       description: "A multi-user email tracking and intelligence SaaS platform built with the MERN stack. Enables users to connect Gmail (OAuth 2.0) and custom SMTP accounts, send tracked emails with per-recipient open pixels and safe click-redirect links, classify human vs. scanner engagement, and draft outreach with AI assistance.",
-      stack: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Gemini AI"],
+      stack: ["TypeScript", "React", "Node.js", "Express.js", "MongoDB", "JWT", "Gemini AI"],
       features: [
         "Multi-user JWT + rotating refresh-token & CSRF auth",
         "Gmail OAuth 2.0 & AES-256-GCM encrypted custom SMTP",
