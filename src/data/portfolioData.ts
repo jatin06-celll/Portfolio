@@ -54,18 +54,18 @@ export const portfolioData = {
     {
       id: "boxtracker",
       title: "BoxTracker",
-      shortDescription: "A multi-user email tracking and intelligence SaaS platform with Gmail OAuth, custom SMTP, and AI outreach.",
-      description: "A multi-user email tracking and intelligence SaaS platform built with the MERN stack. Enables users to connect Gmail (OAuth 2.0) and custom SMTP accounts, send tracked emails with per-recipient open pixels and safe click-redirect links, classify human vs. scanner engagement, and draft outreach with AI assistance.",
-      stack: ["TypeScript", "React", "Node.js", "Express.js", "MongoDB", "JWT", "Gemini AI"],
+      shortDescription: "A multi-user email tracking and intelligence SaaS platform with Gmail OAuth 2.0, AI outreach, and AWS EC2 deployment.",
+      description: "A multi-user email tracking and intelligence SaaS platform built with the MERN stack and deployed on AWS EC2. Enables users to connect Gmail via OAuth 2.0, send tracked emails with per-recipient open pixels and safe click-redirect links, classify human vs. scanner engagement, and draft outreach with quota-controlled AI assistance.",
+      stack: ["TypeScript", "React", "Node.js", "Express.js", "MongoDB", "JWT", "Gemini AI", "AWS EC2"],
       features: [
         "Multi-user JWT + rotating refresh-token & CSRF auth",
-        "Gmail OAuth 2.0 & AES-256-GCM encrypted custom SMTP",
+        "Gmail OAuth 2.0 integration with AES-256-GCM encrypted tokens",
         "Per-recipient 1x1 open pixel & SSRF-safe click tracking",
         "Human vs. proxy/scanner engagement classification",
         "Real-time analytics dashboard with IST daily trends",
-        "AI email writer, rewriter & reply sentiment analysis",
-        "Tenant-isolated queries & NoSQL/rate-limit hardening",
-        "Vitest, Supertest & Testing Library test suites"
+        "Quota-controlled AI email writer, rewriter & sentiment analysis",
+        "Unified header & shared footer layout across views",
+        "Deployed on AWS EC2 with tenant isolation & rate limiting"
       ],
       github: "https://github.com/jatin06-celll/BoxTracker",
       liveUrl: "https://boxtracker-client.vercel.app",
@@ -181,5 +181,6 @@ export const portfolioData = {
     email: "jatinpathak7400@gmail.com", // Placeholder
     linkedin: "https://www.linkedin.com/in/jatin-pathak-18089b286/", // Placeholder
     github: "https://github.com/jatin06-celll", // Placeholder
+    instagram: "https://www.instagram.com/jatin.pathak_/",
   }
 };

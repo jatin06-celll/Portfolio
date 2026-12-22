@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Send } from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import { portfolioData } from '../data/portfolioData';
 
 export const Contact: React.FC = () => {
@@ -54,6 +54,15 @@ export const Contact: React.FC = () => {
                 aria-label="GitHub"
               >
                 <FaGithub size={28} className="text-gray-400 group-hover:text-accent transition-colors" />
+              </a>
+              <a 
+                href={portfolioData.contact.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 glass-panel hover:border-accent transition-colors group"
+                aria-label="Instagram"
+              >
+                <FaInstagram size={28} className="text-gray-400 group-hover:text-accent transition-colors" />
               </a>
             </div>
           </motion.div>
