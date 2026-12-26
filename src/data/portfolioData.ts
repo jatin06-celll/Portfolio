@@ -14,7 +14,7 @@ export const portfolioData = {
     aiGenAi: ["LLMs", "RAG", "LangChain", "Prompt Engineering", "Tool Calling"],
     web: ["HTML", "CSS", "Tailwind CSS", "React(Intermediate)", "Node.js", "Express.js", "FastAPI", "JWT", "Authentication & Authorization"],
     databases: ["PostgreSQL", "MongoDB", "MySQL(Basics)"],
-    cloudDevOps: ["AWS (EC2, S3, IAM)", "Azure (VMs, Load Balancer, VNet)", "Docker", "GitHub Actions"],
+    cloudDevOps: ["AWS (EC2, S3, IAM)", "Azure (VMs, Load Balancer, VNet)", "Docker"],
     tools: ["AI-assisted dev tools (Cursor, Antigravity, CodeX)", "Git", "GitHub", "Postman", "VS Code"],
     core: ["REST APIs", "DBMS", "Computer Networks"],
   },
