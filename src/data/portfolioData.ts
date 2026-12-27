@@ -26,7 +26,7 @@ export const portfolioData = {
       duration: "2 Months",
       points: [
         "Developed robust backend services using Node.js, Express.js, and MongoDB, implementing user authentication, contact form submissions, and early-access registration flows.",
-        "Engineered and deployed 5+ RESTful API endpoints for authentication, contact forms, and subscription management, ensuring smooth data flow.",
+        "Engineered 5+ RESTful API endpoints for authentication, contact forms, and subscription management, ensuring smooth data flow.",
         "Implemented comprehensive input validation, error handling, and duplicate email checks to maintain reliable API operations and high data integrity.",
         "Tested and debugged APIs using Postman and managed code versions with Git/GitHub to ensure code quality and efficient change tracking."
       ]
