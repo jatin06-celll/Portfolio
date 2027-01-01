@@ -150,7 +150,7 @@ export const portfolioData = {
     location: "Mumbai, India",
     degree: "B.E. in Electronics & Telecommunication",
     period: "2023–2027",
-    cgpa: "7.91"
+    cgpa: "7.90"
   },
   extracurricular: [
     {
@@ -163,8 +163,7 @@ export const portfolioData = {
       ]
     },
     {
-      role: "Academic Tutor",
-      organization: "Independent",
+      role: "AcadMenic Tutor",
       points: [
         "Mentored 25+ students as an academic tutor, enhancing communication and interpersonal abilities"
       ]

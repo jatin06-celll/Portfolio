@@ -17,13 +17,13 @@ export const Projects: React.FC = () => {
 
   const getProjectIcon = (id: string) => {
     switch (id) {
-      case 'dpi': return <Network size={32} className="text-accent" />;
-      case 'boxtracker': return <Mail size={32} className="text-accent" />;
-      case 'ciphershield': return <ShieldAlert size={32} className="text-accent" />;
-      case 'socketchess': return <Cpu size={32} className="text-accent" />;
-      case 'dsabot': return <Brain size={32} className="text-accent" />;
-      case 'wsd': return <BookOpen size={32} className="text-accent" />;
-      default: return <Cpu size={32} className="text-accent" />;
+      case 'dpi': return <Network size={30} className="text-accent" />;
+      case 'boxtracker': return <Mail size={30} className="text-accent-green" />;
+      case 'ciphershield': return <ShieldAlert size={30} className="text-accent" />;
+      case 'socketchess': return <Cpu size={30} className="text-accent-green" />;
+      case 'dsabot': return <Brain size={30} className="text-accent" />;
+      case 'wsd': return <BookOpen size={30} className="text-accent-green" />;
+      default: return <Cpu size={30} className="text-accent" />;
     }
   };
 
@@ -61,61 +61,63 @@ export const Projects: React.FC = () => {
   }, [totalPages]);
 
   const slideVariants = {
-    enter: (direction: number) => ({
-      x: direction > 0 ? 600 : -600,
+    enter: (dir: number) => ({
+      x: dir > 0 ? 180 : -180,
       opacity: 0,
-      scale: 0.95,
+      scale: 0.97,
     }),
     center: {
       x: 0,
       opacity: 1,
       scale: 1,
     },
-    exit: (direction: number) => ({
-      x: direction > 0 ? -600 : 600,
+    exit: (dir: number) => ({
+      x: dir > 0 ? -180 : 180,
       opacity: 0,
-      scale: 0.95,
+      scale: 0.97,
     }),
   };
 
   return (
-    <section id="projects" className="py-20 bg-dark-lighter/30">
+    <section id="projects" className="py-20 bg-board-subtle/70 border-y-2 border-dashed border-board-line overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
-        <SectionHeader 
-          title="Featured Systems" 
-          subtitle="A selection of backend, cybersecurity, and AI/ML projects demonstrating system architecture, network processing, and intelligent systems." 
-        />
-
-        {/* Page counter */}
-        <div className="flex items-center justify-center mb-8 gap-3">
-          <span className="text-xs font-mono text-gray-500 tracking-wider">
-            [ {String(currentPage + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')} ]
-          </span>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div className="mb-0">
+            <SectionHeader title="Featured Systems" />
+          </div>
+          <div className="flex items-center gap-3 text-sm font-mono text-board-muted pb-2">
+            <span>
+              <span className="text-accent font-bold">0{currentPage + 1}</span>
+              <span className="mx-1 text-board-muted/60">/</span>
+              <span>0{totalPages}</span>
+            </span>
+          </div>
         </div>
-        
-        {/* Carousel container */}
+
+        {/* Carousel Container */}
         <div className="relative">
-          {/* Navigation arrows */}
+          {/* Left Arrow */}
           <button
             onClick={prevPage}
             disabled={currentPage === 0}
-            className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
+            className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 md:-translate-x-12 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full border-2 flex items-center justify-center transition-all duration-200 bg-board-card ${
               currentPage === 0
-                ? 'border-dark-border/30 text-gray-600 cursor-not-allowed opacity-30'
-                : 'border-accent/40 text-accent hover:bg-accent/10 hover:border-accent hover:shadow-[0_0_20px_rgba(0,255,65,0.2)]'
+                ? 'border-board-line text-board-muted/40 cursor-not-allowed opacity-40'
+                : 'border-board-ink text-board-ink shadow-[2px_2px_0px_#171717] hover:bg-blue-50 hover:text-accent hover:border-accent'
             }`}
             aria-label="Previous projects"
           >
             <ChevronLeft size={20} />
           </button>
 
+          {/* Right Arrow */}
           <button
             onClick={nextPage}
             disabled={currentPage === totalPages - 1}
-            className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
+            className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 md:translate-x-12 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full border-2 flex items-center justify-center transition-all duration-200 bg-board-card ${
               currentPage === totalPages - 1
-                ? 'border-dark-border/30 text-gray-600 cursor-not-allowed opacity-30'
-                : 'border-accent/40 text-accent hover:bg-accent/10 hover:border-accent hover:shadow-[0_0_20px_rgba(0,255,65,0.2)]'
+                ? 'border-board-line text-board-muted/40 cursor-not-allowed opacity-40'
+                : 'border-board-ink text-board-ink shadow-[2px_2px_0px_#171717] hover:bg-blue-50 hover:text-accent hover:border-accent'
             }`}
             aria-label="Next projects"
           >
@@ -123,7 +125,7 @@ export const Projects: React.FC = () => {
           </button>
 
           {/* Projects grid with AnimatePresence */}
-          <div className="overflow-hidden min-h-[420px] md:min-h-[380px]">
+          <div className="overflow-hidden min-h-[420px] md:min-h-[380px] py-2 px-1">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={currentPage}
@@ -134,70 +136,73 @@ export const Projects: React.FC = () => {
                 exit="exit"
                 transition={{
                   x: { type: 'spring', stiffness: 300, damping: 30 },
-                  opacity: { duration: 0.3 },
-                  scale: { duration: 0.3 },
+                  opacity: { duration: 0.25 },
+                  scale: { duration: 0.25 },
                 }}
                 className="grid md:grid-cols-2 gap-8"
               >
                 {getCurrentProjects().map((project, index) => (
                   <motion.div
                     key={project.id}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.15 }}
-                    className="glass-panel group relative overflow-hidden flex flex-col h-full"
+                    transition={{ duration: 0.35, delay: index * 0.12 }}
+                    className="sketch-card group relative overflow-hidden flex flex-col h-full"
                   >
-                    {/* Hover glow effect */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    
-                    {/* Animated corner accent */}
-                    <div className="absolute top-0 left-0 w-16 h-16 overflow-hidden">
-                      <div className="absolute top-0 left-0 w-[1px] h-0 bg-accent/60 group-hover:h-16 transition-all duration-500"></div>
-                      <div className="absolute top-0 left-0 h-[1px] w-0 bg-accent/60 group-hover:w-16 transition-all duration-500"></div>
-                    </div>
-                    
                     <div className="p-6 md:p-8 flex-grow flex flex-col relative z-10">
-                      <div className="flex justify-between items-start mb-6">
-                        <div className="w-14 h-14 bg-dark border border-dark-border rounded-xl flex items-center justify-center group-hover:border-accent/30 group-hover:shadow-[0_0_15px_rgba(0,255,65,0.15)] transition-all duration-500">
+                      <div className="flex justify-between items-start mb-5">
+                        <div className="w-14 h-14 bg-board-subtle border-2 border-board-ink/80 rounded-xl flex items-center justify-center shadow-[3px_3px_0px_rgba(23,23,23,0.12)] group-hover:border-accent transition-colors duration-300">
                           {getProjectIcon(project.id)}
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex gap-2.5">
                           {project.github && (
-                            <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                              <FaGithub size={20} />
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-lg border border-board-line text-board-muted hover:text-board-ink hover:border-board-ink transition-colors"
+                              aria-label={`${project.title} GitHub`}
+                            >
+                              <FaGithub size={18} />
                             </a>
                           )}
                           {project.liveUrl && (
-                            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                              <ExternalLink size={20} />
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-lg border border-board-line text-board-muted hover:text-accent hover:border-accent transition-colors"
+                              aria-label={`${project.title} Live Demo`}
+                            >
+                              <ExternalLink size={18} />
                             </a>
                           )}
                         </div>
                       </div>
 
-                      <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-accent transition-colors">
+                      <h3 className="text-3xl font-hand font-bold text-board-ink mb-2 group-hover:text-accent transition-colors">
                         {project.title}
                       </h3>
-                      
-                      <p className="text-gray-400 text-sm mb-6 flex-grow leading-relaxed">
+
+                      <p className="text-board-muted text-sm mb-6 flex-grow leading-relaxed">
                         {project.shortDescription}
                       </p>
 
                       <div className="space-y-4 mt-auto">
                         <div className="flex flex-wrap gap-2">
                           {project.stack.slice(0, 4).map((tech, i) => (
-                            <span key={i} className="tech-pill text-[10px]">
+                            <span key={i} className="tech-pill text-[11px]">
                               {tech}
                             </span>
                           ))}
                           {project.stack.length > 4 && (
-                            <span className="tech-pill text-[10px] bg-transparent">+{project.stack.length - 4}</span>
+                            <span className="tech-pill text-[11px] bg-transparent">+{project.stack.length - 4}</span>
                           )}
                         </div>
-                        
-                        <button 
+
+                        <button
                           onClick={() => setSelectedProject(project)}
-                          className="w-full py-3 mt-4 text-sm font-mono text-accent border border-accent/20 rounded hover:bg-accent/10 hover:border-accent/40 transition-all duration-300"
+                          className="w-full py-2.5 mt-4 text-sm font-mono font-medium text-board-ink bg-board-subtle border-2 border-board-ink/75 rounded-xl hover:bg-accent hover:text-white hover:border-board-ink shadow-[2px_2px_0px_#171717] transition-all duration-200"
                         >
                           [ EXECUTE view_details ]
                         </button>
@@ -211,15 +216,15 @@ export const Projects: React.FC = () => {
         </div>
 
         {/* Pagination dots */}
-        <div className="flex items-center justify-center mt-10 gap-3">
+        <div className="flex items-center justify-center mt-8 gap-3">
           {Array.from({ length: totalPages }).map((_, i) => (
             <button
               key={i}
               onClick={() => goToPage(i)}
-              className={`relative transition-all duration-400 ${
+              className={`relative transition-all duration-300 ${
                 i === currentPage
-                  ? 'w-10 h-2.5 rounded-full bg-accent shadow-[0_0_12px_rgba(0,255,65,0.5)]'
-                  : 'w-2.5 h-2.5 rounded-full bg-dark-border hover:bg-gray-500'
+                  ? 'w-10 h-2.5 rounded-full bg-accent border border-board-ink'
+                  : 'w-2.5 h-2.5 rounded-full bg-board-line hover:bg-board-muted'
               }`}
               aria-label={`Go to page ${i + 1}`}
             >
@@ -235,14 +240,14 @@ export const Projects: React.FC = () => {
         </div>
 
         {/* Keyboard hint */}
-        <p className="text-center mt-4 text-[11px] font-mono text-gray-600 tracking-wider">
+        <p className="text-center mt-4 text-xs font-hand text-board-muted tracking-wide">
           Use arrows or dots to navigate
         </p>
       </div>
 
-      <ProjectModal 
-        project={selectedProject} 
-        onClose={() => setSelectedProject(null)} 
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
       />
     </section>
   );

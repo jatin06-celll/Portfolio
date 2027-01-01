@@ -10,11 +10,13 @@ import { Resume } from './sections/Resume';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
 import { CustomCursor } from './components/CustomCursor';
+import { WhiteboardCanvas } from './components/WhiteboardCanvas';
 
 function App() {
   return (
-    <div className="bg-dark min-h-screen">
+    <div className="bg-board text-board-ink min-h-screen">
       <CustomCursor />
+      <WhiteboardCanvas />
       <Navbar />
       <main>
         <Hero />

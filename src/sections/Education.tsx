@@ -9,7 +9,7 @@ export const Education: React.FC = () => {
     <section className="py-20 relative">
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid lg:grid-cols-2 gap-12">
-          
+
           {/* Education & Certification Column */}
           <div>
             <SectionHeader title="Education" />
@@ -17,18 +17,20 @@ export const Education: React.FC = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="glass-panel p-6 mb-12 border-l-4 border-l-accent"
+              className="sketch-card p-6 mb-12 border-l-4 border-l-accent"
             >
               <div className="flex items-start gap-4">
-                <div className="p-3 bg-dark rounded-lg border border-dark-border text-accent">
+                <div className="p-3 bg-board-subtle rounded-xl border-2 border-board-ink/75 text-accent shadow-[2px_2px_0px_#171717]">
                   <GraduationCap size={24} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white">{portfolioData.education.degree}</h3>
-                  <p className="text-accent font-medium mt-1">{portfolioData.education.institution}</p>
-                  <p className="text-gray-400 text-sm mt-1">{portfolioData.education.location} | {portfolioData.education.period}</p>
-                  <div className="mt-4 inline-block px-3 py-1 bg-dark border border-dark-border rounded text-sm text-gray-300 font-mono">
-                    CGPA: <span className="text-white font-bold">{portfolioData.education.cgpa}</span>
+                  <h3 className="text-2xl font-hand font-bold text-board-ink">{portfolioData.education.degree}</h3>
+                  <p className="text-accent font-semibold mt-1">{portfolioData.education.institution}</p>
+                  <p className="text-board-muted text-sm mt-1">
+                    {portfolioData.education.location} | {portfolioData.education.period}
+                  </p>
+                  <div className="mt-4 inline-block px-3 py-1 bg-accent-sticky border border-amber-300 rounded text-sm text-board-ink font-mono">
+                    CGPA: <span className="font-bold">{portfolioData.education.cgpa}</span>
                   </div>
                 </div>
               </div>
@@ -40,17 +42,19 @@ export const Education: React.FC = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="glass-panel p-6"
+              className="sketch-card p-6"
             >
               {portfolioData.certifications.map((cert, index) => (
                 <div key={index} className="flex items-start gap-4">
-                  <div className="p-3 bg-dark rounded-lg border border-dark-border text-accent">
+                  <div className="p-3 bg-board-subtle rounded-xl border-2 border-board-ink/75 text-accent-green shadow-[2px_2px_0px_#171717]">
                     <Award size={24} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white">{cert.title}</h3>
-                    <p className="text-gray-400 mt-1">{cert.issuer}</p>
-                    <p className="text-gray-500 text-sm font-mono mt-1">{cert.ID}</p>
+                    <h3 className="text-2xl font-hand font-bold text-board-ink">{cert.title}</h3>
+                    <p className="text-board-muted mt-0.5">{cert.issuer}</p>
+                    <p className="text-board-muted/80 text-xs font-mono mt-1.5 bg-board-subtle inline-block px-2 py-0.5 rounded border border-board-line">
+                      {cert.ID}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -68,21 +72,21 @@ export const Education: React.FC = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="glass-panel p-6"
+                  className="sketch-card p-6"
                 >
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="p-3 bg-dark rounded-lg border border-dark-border text-accent">
+                    <div className="p-3 bg-board-subtle rounded-xl border-2 border-board-ink/75 text-accent shadow-[2px_2px_0px_#171717]">
                       <Users size={24} />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-white">{activity.role}</h3>
-                      <p className="text-accent text-sm mt-1">{activity.organization}</p>
+                      <h3 className="text-2xl font-hand font-bold text-board-ink">{activity.role}</h3>
+                      <p className="text-accent-green font-semibold text-sm mt-0.5">{activity.organization}</p>
                     </div>
                   </div>
-                  <ul className="space-y-2 text-gray-300 text-sm pl-4">
+                  <ul className="space-y-2 text-board-muted text-sm pl-2">
                     {activity.points.map((point, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-accent mt-1 opacity-50">-</span>
+                      <li key={i} className="flex items-start gap-2.5">
+                        <span className="text-accent font-mono font-bold mt-0.5">-</span>
                         <span>{point}</span>
                       </li>
                     ))}
@@ -91,7 +95,7 @@ export const Education: React.FC = () => {
               ))}
             </div>
           </div>
-          
+
         </div>
       </div>
     </section>

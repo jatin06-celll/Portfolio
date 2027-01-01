@@ -7,31 +7,38 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: {
-          DEFAULT: '#050a05',
-          lighter: '#0d1a0d',
-          card: '#0a120a',
-          border: '#1a2e1a'
+        board: {
+          DEFAULT: '#fcfcf9',
+          subtle: '#f4f4ee',
+          card: '#ffffff',
+          line: '#dcdcd4',
+          ink: '#171717',
+          muted: '#52525b',
         },
         accent: {
-          DEFAULT: '#00ff41', // Matrix neon green
-          hover: '#00cc33',
-          dim: '#00aa2a',
-          glow: 'rgba(0, 255, 65, 0.15)'
-        }
+          DEFAULT: '#2563eb', // Dry-erase marker blue
+          hover: '#1d4ed8',
+          green: '#16a34a',   // Dry-erase marker green
+          greenHover: '#15803d',
+          sticky: '#fef9c3',  // Classic sticky note yellow
+          stickyBorder: '#fde047',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'Roboto', 'sans-serif'],
-        mono: ['Fira Code', 'JetBrains Mono', 'monospace'],
+        hand: ['Caveat', 'cursive'],
+        note: ['"Patrick Hand"', 'cursive'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       backgroundImage: {
-        'grid-pattern': 'linear-gradient(to right, #1a2e1a 1px, transparent 1px), linear-gradient(to bottom, #1a2e1a 1px, transparent 1px)',
+        'dot-grid': 'radial-gradient(#d4d4cc 1.25px, transparent 1.25px)',
+      },
+      backgroundSize: {
+        'dot-grid': '24px 24px',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
-        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
-        'scanline': 'scanline 8s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -42,15 +49,7 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 5px rgba(0, 255, 65, 0.2)' },
-          '50%': { boxShadow: '0 0 20px rgba(0, 255, 65, 0.4)' },
-        },
-        scanline: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100%)' },
-        }
-      }
+      },
     },
   },
   plugins: [],

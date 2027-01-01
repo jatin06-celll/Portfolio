@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Terminal, Shield, Database, Code2 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
@@ -15,13 +15,12 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: {
-      duration: 0.65,
+      duration: 0.6,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   },
@@ -34,11 +33,10 @@ export const Hero: React.FC = () => {
   const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
   const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
 
-  const spotlightBg = useMotionTemplate`radial-gradient(650px circle at ${smoothX}% ${smoothY}%, rgba(0, 255, 65, 0.09), transparent 60%)`;
-  const parallaxX = useTransform(smoothX, [0, 100], [-18, 18]);
-  const parallaxY = useTransform(smoothY, [0, 100], [-18, 18]);
-  const parallaxXReverse = useTransform(smoothX, [0, 100], [16, -16]);
-  const parallaxYReverse = useTransform(smoothY, [0, 100], [16, -16]);
+  const parallaxX = useTransform(smoothX, [0, 100], [-16, 16]);
+  const parallaxY = useTransform(smoothY, [0, 100], [-16, 16]);
+  const parallaxXReverse = useTransform(smoothX, [0, 100], [14, -14]);
+  const parallaxYReverse = useTransform(smoothY, [0, 100], [14, -14]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -50,24 +48,11 @@ export const Hero: React.FC = () => {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex items-center pt-20 overflow-hidden scanline-overlay"
+      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
     >
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: spotlightBg }}
-      ></motion.div>
-      <motion.div
-        animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.9, 0.6] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/8 rounded-full blur-[120px] pointer-events-none"
-      ></motion.div>
-      <motion.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.85, 0.5] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-900/15 rounded-full blur-[120px] pointer-events-none"
-      ></motion.div>
+      {/* Subtle whiteboard marker washes */}
+      <div className="absolute top-24 left-[12%] w-80 h-80 bg-blue-100/50 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-20 right-[12%] w-80 h-80 bg-emerald-100/50 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <motion.div
@@ -76,23 +61,41 @@ export const Hero: React.FC = () => {
           animate="visible"
           className="max-w-5xl"
         >
-          <motion.div variants={itemVariants} className="flex items-center gap-3 mb-6">
-            <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-            </span>
-            <span className="text-sm font-mono text-gray-300 border border-dark-border bg-dark-lighter/60 backdrop-blur-sm px-3.5 py-1 rounded-full animate-pulse-glow">
-              {portfolioData.hero.status}
+          {/* Draggable sticky-note availability badge */}
+          <motion.div variants={itemVariants} className="inline-flex items-center gap-3 mb-7">
+            <motion.div
+              drag
+              dragConstraints={{ left: -40, right: 160, top: -30, bottom: 60 }}
+              dragElastic={0.2}
+              whileHover={{ scale: 1.03, rotate: 0 }}
+              whileDrag={{ scale: 1.06, rotate: 2, cursor: 'grabbing' }}
+              className="sticky-note px-4 py-1.5 flex items-center gap-2.5 -rotate-1 cursor-grab select-none group"
+              title="Drag sticky note"
+            >
+              {/* Pushpin dot */}
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500 border border-board-ink/60 shadow-sm -ml-1" />
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-green opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-green"></span>
+              </span>
+              <span className="text-sm font-note tracking-wide text-board-ink">
+                {portfolioData.hero.status}
+              </span>
+            </motion.div>
+            <span className="hidden sm:inline-block font-hand text-base text-board-muted/80 -rotate-2 select-none">
+              ← drag me!
             </span>
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
-            className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+            className="text-5xl md:text-7xl font-bold text-board-ink mb-6 leading-tight"
           >
-            {portfolioData.hero.name}
-            <span className="block mt-3 text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug text-transparent bg-clip-text bg-gradient-to-r from-accent via-emerald-300 to-emerald-400 drop-shadow-[0_0_20px_rgba(0,255,65,0.2)]">
-              {portfolioData.hero.headline}
+            <span className="font-hand text-6xl md:text-8xl tracking-wide block">
+              {portfolioData.hero.name}
+            </span>
+            <span className="block mt-3 text-xl sm:text-2xl md:text-3xl font-sans font-semibold leading-snug text-board-ink">
+              <span className="marker-highlight">{portfolioData.hero.headline}</span>
               <motion.span
                 animate={{ opacity: [1, 0, 1] }}
                 transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
@@ -105,77 +108,90 @@ export const Hero: React.FC = () => {
 
           <motion.p
             variants={itemVariants}
-            className="text-lg md:text-xl text-gray-400 mb-10 max-w-3xl leading-relaxed"
+            className="text-lg md:text-xl text-board-muted mb-10 max-w-3xl leading-relaxed"
           >
             {portfolioData.hero.description}
           </motion.p>
 
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <motion.a
-              whileHover={{ scale: 1.03, y: -2 }}
+              whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               href="#projects"
               className="btn-primary text-center"
             >
               View Projects
             </motion.a>
             <motion.a
-              whileHover={{ scale: 1.03, y: -2 }}
+              whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               href="#contact"
               className="btn-secondary text-center"
             >
               Contact Me
             </motion.a>
+
+            {/* Handwritten whiteboard margin doodle arrow */}
+            <div className="hidden md:flex items-center gap-2 ml-3 text-board-muted font-hand text-xl select-none">
+              <svg width="46" height="26" viewBox="0 0 46 26" fill="none" className="text-accent">
+                <path
+                  d="M44 6C30 4 16 10 4 18M4 18L11 10M4 18L13 21"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="-rotate-2">explore my work</span>
+            </div>
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Decorative floating icons with cursor parallax */}
+      {/* Sketched floating whiteboard doodles with cursor parallax */}
       <motion.div
         style={{ x: parallaxX, y: parallaxY }}
-        className="absolute right-[10%] top-[28%] hidden lg:block opacity-15 text-accent/60 pointer-events-none"
+        className="absolute right-[10%] top-[24%] hidden lg:block text-board-ink/15 pointer-events-none"
       >
         <motion.div
-          animate={{ y: [0, -14, 0], rotate: [0, 3, 0] }}
+          animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+          className="p-5 border-2 border-dashed border-board-ink/20 rounded-2xl rotate-3"
         >
-          <Terminal size={120} />
+          <Terminal size={96} strokeWidth={1.5} />
         </motion.div>
       </motion.div>
       <motion.div
         style={{ x: parallaxXReverse, y: parallaxYReverse }}
-        className="absolute right-[25%] top-[60%] hidden lg:block opacity-15 text-accent/60 pointer-events-none"
+        className="absolute right-[24%] top-[62%] hidden lg:block text-accent/20 pointer-events-none"
       >
         <motion.div
-          animate={{ y: [0, 12, 0], rotate: [0, -4, 0] }}
+          animate={{ y: [0, 10, 0], rotate: [0, -4, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
         >
-          <Shield size={80} />
+          <Shield size={74} strokeWidth={1.5} />
         </motion.div>
       </motion.div>
       <motion.div
         style={{ x: parallaxX, y: parallaxYReverse }}
-        className="absolute right-[5%] top-[70%] hidden lg:block opacity-15 text-accent/60 pointer-events-none"
+        className="absolute right-[6%] top-[68%] hidden lg:block text-accent-green/20 pointer-events-none"
       >
         <motion.div
           animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 1.4 }}
         >
-          <Database size={100} />
+          <Database size={84} strokeWidth={1.5} />
         </motion.div>
       </motion.div>
       <motion.div
         style={{ x: parallaxXReverse, y: parallaxY }}
-        className="absolute left-[5%] bottom-[10%] hidden lg:block opacity-15 text-accent/60 pointer-events-none"
+        className="absolute left-[5%] bottom-[10%] hidden lg:block text-board-ink/12 pointer-events-none"
       >
         <motion.div
-          animate={{ y: [0, 14, 0], rotate: [0, -3, 0] }}
+          animate={{ y: [0, 12, 0], rotate: [0, -3, 0] }}
           transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
         >
-          <Code2 size={90} />
+          <Code2 size={78} strokeWidth={1.5} />
         </motion.div>
       </motion.div>
     </section>

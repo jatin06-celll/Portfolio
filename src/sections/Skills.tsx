@@ -9,14 +9,14 @@ export const Skills: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.08,
+      },
+    },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
+    hidden: { opacity: 0, y: 18 },
+    visible: { opacity: 1, y: 0 },
   };
 
   const skillCategories = [
@@ -30,22 +30,37 @@ export const Skills: React.FC = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-dark-lighter/30">
+    <section id="skills" className="py-20 bg-board-subtle/70 border-y-2 border-dashed border-board-line">
       <div className="container mx-auto px-6 md:px-12">
-        <SectionHeader title="Technical Arsenal" />
-        
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-2">
+          <SectionHeader title="Technical Arsenal" />
+          <div className="hidden md:flex items-center gap-2 font-hand text-xl text-board-muted pb-12 -rotate-2 select-none">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" className="text-accent-green">
+              <path
+                d="M13 2L15.8 9.2L23.5 9.8L17.5 14.8L19.4 22.4L13 18.2L6.6 22.4L8.5 14.8L2.5 9.8L10.2 9.2L13 2Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>battle-tested stack</span>
+          </div>
+        </div>
+
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
         >
           {skillCategories.map((category, index) => (
-            <motion.div key={index} variants={itemVariants} className="glass-panel p-6">
-              <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <span className="text-accent">&gt;</span>
-                {category.title}
+            <motion.div key={index} variants={itemVariants} className="sketch-card p-6">
+              <h3 className="text-2xl font-hand font-bold text-board-ink mb-4 flex items-center gap-2 border-b border-dashed border-board-line pb-2">
+                <span className={index % 2 === 0 ? 'text-accent font-mono text-base' : 'text-accent-green font-mono text-base'}>
+                  &gt;
+                </span>
+                <span>{category.title}</span>
               </h3>
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, i) => (

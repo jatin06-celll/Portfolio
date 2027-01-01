@@ -47,32 +47,32 @@ export const CustomCursor: React.FC = () => {
 
   return (
     <>
-      {/* Trailing outer ring */}
+      {/* Dry-erase marker outer ring */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/60 transition-[width,height,background-color,border-color] duration-200"
+        className="pointer-events-none fixed top-0 left-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-[width,height,background-color,border-color] duration-200"
         style={{
           x: ringX,
           y: ringY,
-          width: isHovering ? 44 : 30,
-          height: isHovering ? 44 : 30,
-          backgroundColor: isHovering ? 'rgba(0, 255, 65, 0.08)' : 'transparent',
-          borderColor: isHovering ? 'rgba(0, 255, 65, 0.9)' : 'rgba(0, 255, 65, 0.45)',
-          boxShadow: isHovering ? '0 0 18px rgba(0, 255, 65, 0.3)' : 'none',
+          width: isHovering ? 40 : 26,
+          height: isHovering ? 40 : 26,
+          backgroundColor: isHovering ? 'rgba(37, 99, 235, 0.08)' : 'transparent',
+          borderColor: isHovering ? 'rgba(37, 99, 235, 0.85)' : 'rgba(23, 23, 23, 0.35)',
           opacity: visible ? 1 : 0,
         }}
       />
 
-      {/* Precision center dot */}
+      {/* Marker nib center dot */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_10px_rgba(0,255,65,0.8)] transition-transform duration-150"
+        className="pointer-events-none fixed top-0 left-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-150"
         style={{
           x: dotX,
           y: dotY,
           width: 6,
           height: 6,
-          scale: isHovering ? 0.6 : 1,
+          backgroundColor: isHovering ? '#2563eb' : '#171717',
+          scale: isHovering ? 0.75 : 1,
           opacity: visible ? 1 : 0,
         }}
       />
