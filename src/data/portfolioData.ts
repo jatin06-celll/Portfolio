@@ -35,7 +35,7 @@ export const portfolioData = {
   projects: [
     {
       id: "dpi",
-      title: "Deep Packet Inspection",
+      title: "Deep Packet Inspection FireWall",
       shortDescription: "A stateful DPI firewall designed to inspect TLS SNI and network protocols for application identification and filtering.",
       description: "A stateful DPI firewall designed to inspect TLS SNI and network protocols for application identification and filtering. It processes packets in real-time, leveraging worker threads for multi-threaded packet processing and maintains 5-tuple flow tracking for accurate TCP session management.",
       stack: ["Node.js", "TypeScript", "Wireshark", "Worker Threads"],

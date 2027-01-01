@@ -35,14 +35,26 @@ export const Skills: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-2">
           <SectionHeader title="Technical Arsenal" />
           <div className="hidden md:flex items-center gap-2 font-hand text-xl text-board-muted pb-12 -rotate-2 select-none">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" className="text-accent-green">
-              <path
+            <motion.svg
+              width="26"
+              height="26"
+              viewBox="0 0 26 26"
+              fill="none"
+              className="text-accent-green"
+              whileHover={{ rotate: 72, scale: 1.15 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+            >
+              <motion.path
                 d="M13 2L15.8 9.2L23.5 9.8L17.5 14.8L19.4 22.4L13 18.2L6.6 22.4L8.5 14.8L2.5 9.8L10.2 9.2L13 2Z"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinejoin="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, ease: 'easeOut' }}
               />
-            </svg>
+            </motion.svg>
             <span>battle-tested stack</span>
           </div>
         </div>
@@ -55,7 +67,12 @@ export const Skills: React.FC = () => {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
         >
           {skillCategories.map((category, index) => (
-            <motion.div key={index} variants={itemVariants} className="sketch-card p-6">
+            <motion.div
+              key={index}
+              variants={itemVariants}
+              whileHover={{ y: -3 }}
+              className="sketch-card p-6"
+            >
               <h3 className="text-2xl font-hand font-bold text-board-ink mb-4 flex items-center gap-2 border-b border-dashed border-board-line pb-2">
                 <span className={index % 2 === 0 ? 'text-accent font-mono text-base' : 'text-accent-green font-mono text-base'}>
                   &gt;
@@ -64,9 +81,17 @@ export const Skills: React.FC = () => {
               </h3>
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, i) => (
-                  <span key={i} className="tech-pill">
+                  <motion.span
+                    key={i}
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.03, type: 'spring', stiffness: 320, damping: 20 }}
+                    whileHover={{ y: -2, rotate: i % 2 === 0 ? -2 : 2, scale: 1.05 }}
+                    className="tech-pill cursor-default"
+                  >
                     {skill}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </motion.div>

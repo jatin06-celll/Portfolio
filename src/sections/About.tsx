@@ -35,8 +35,9 @@ export const About: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: 20, rotate: 1 }}
+            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+            whileHover={{ y: -4, rotate: -0.5 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
             className="relative"
@@ -54,14 +55,31 @@ export const About: React.FC = () => {
                 <div className="text-xs text-board-muted font-mono">system_status.sh</div>
               </div>
               <div className="font-mono text-sm text-board-muted space-y-2.5">
-                <p><span className="text-accent font-semibold">~</span> $ whoami</p>
-                <p className="text-board-ink font-semibold">jatin_pathak</p>
-                <p><span className="text-accent font-semibold">~</span> $ cat current_focus.txt</p>
-                <p className="text-board-ink font-semibold">Backend Systems, Cloud & AI, Cybersecurity</p>
-                <p><span className="text-accent font-semibold">~</span> $ uptime</p>
-                <p className="text-board-ink font-semibold">
+                <motion.p initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+                  <span className="text-accent font-semibold">~</span> $ whoami
+                </motion.p>
+                <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="text-board-ink font-semibold">
+                  jatin_pathak
+                </motion.p>
+                <motion.p initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}>
+                  <span className="text-accent font-semibold">~</span> $ cat current_focus.txt
+                </motion.p>
+                <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 }} className="text-board-ink font-semibold">
+                  Backend Systems, Cloud & AI, Cybersecurity
+                </motion.p>
+                <motion.p initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.6 }}>
+                  <span className="text-accent font-semibold">~</span> $ uptime
+                </motion.p>
+                <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.7 }} className="text-board-ink font-semibold">
                   B.E. Student (2023-2027) | CGPA: <span className="marker-highlight-green">{portfolioData.education.cgpa}</span>
-                </p>
+                  <motion.span
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                    className="inline-block ml-1.5 text-accent"
+                  >
+                    _
+                  </motion.span>
+                </motion.p>
               </div>
             </div>
           </motion.div>

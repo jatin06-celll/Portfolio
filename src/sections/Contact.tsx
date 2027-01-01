@@ -25,21 +25,27 @@ export const Contact: React.FC = () => {
             </p>
 
             <div className="inline-flex flex-col items-center mb-14 relative">
-              <a
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 href={`mailto:${portfolioData.contact.email}`}
                 className="inline-flex items-center gap-2.5 btn-primary text-lg px-8 py-4"
               >
                 <Send size={20} />
                 <span>Initiate Connection</span>
-              </a>
+              </motion.a>
               <div className="hidden sm:flex items-center gap-1.5 mt-3 font-hand text-xl text-accent rotate-1 select-none">
                 <svg width="26" height="20" viewBox="0 0 26 20" fill="none">
-                  <path
+                  <motion.path
                     d="M4 16C8 8 15 4 22 4M22 4L16 1M22 4L17 9"
                     stroke="currentColor"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: 0.25, ease: 'easeOut' }}
                   />
                 </svg>
                 <span>ping my inbox</span>
@@ -47,14 +53,24 @@ export const Contact: React.FC = () => {
             </div>
 
             <div className="flex justify-center gap-5 flex-wrap">
-              <a
+              <motion.a
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                whileHover={{ y: -4, rotate: -3 }}
                 href={`mailto:${portfolioData.contact.email}`}
                 className="p-4 sketch-card text-board-muted hover:text-accent transition-colors"
                 aria-label="Email"
               >
                 <Mail size={26} />
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.18 }}
+                whileHover={{ y: -4, rotate: 3 }}
                 href={portfolioData.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -62,8 +78,13 @@ export const Contact: React.FC = () => {
                 aria-label="LinkedIn"
               >
                 <FaLinkedin size={26} />
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.26 }}
+                whileHover={{ y: -4, rotate: -3 }}
                 href={portfolioData.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -71,8 +92,13 @@ export const Contact: React.FC = () => {
                 aria-label="GitHub"
               >
                 <FaGithub size={26} />
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.34 }}
+                whileHover={{ y: -4, rotate: 3 }}
                 href={portfolioData.contact.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -80,7 +106,7 @@ export const Contact: React.FC = () => {
                 aria-label="Instagram"
               >
                 <FaInstagram size={26} />
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         </div>

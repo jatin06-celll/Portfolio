@@ -43,29 +43,44 @@
     box-shadow: 3px 4px 0px rgba(23, 23, 23, 0.08);
   }
 
-  /* Dry-erase marker highlight behind text */
+  /* Dry-erase marker highlight behind text with sweep animation */
   .marker-highlight {
-    background: linear-gradient(
+    background-image: linear-gradient(
       104deg,
       rgba(37, 99, 235, 0) 0.9%,
-      rgba(37, 99, 235, 0.13) 2.4%,
-      rgba(37, 99, 235, 0.1) 96%,
+      rgba(37, 99, 235, 0.14) 2.4%,
+      rgba(37, 99, 235, 0.11) 96%,
       rgba(37, 99, 235, 0) 98.5%
     );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
     padding: 0 0.25em;
     border-radius: 4px;
+    animation: markerSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .marker-highlight-green {
-    background: linear-gradient(
+    background-image: linear-gradient(
       104deg,
       rgba(22, 163, 74, 0) 0.9%,
-      rgba(22, 163, 74, 0.14) 2.4%,
-      rgba(22, 163, 74, 0.1) 96%,
+      rgba(22, 163, 74, 0.15) 2.4%,
+      rgba(22, 163, 74, 0.11) 96%,
       rgba(22, 163, 74, 0) 98.5%
     );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
     padding: 0 0.25em;
     border-radius: 4px;
+    animation: markerSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  @keyframes markerSweep {
+    from {
+      background-size: 0% 100%;
+    }
+    to {
+      background-size: 100% 100%;
+    }
   }
 
   /* Hand-drawn skill / stack tag */

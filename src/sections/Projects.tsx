@@ -146,12 +146,13 @@ export const Projects: React.FC = () => {
                     key={project.id}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -4 }}
                     transition={{ duration: 0.35, delay: index * 0.12 }}
                     className="sketch-card group relative overflow-hidden flex flex-col h-full"
                   >
                     <div className="p-6 md:p-8 flex-grow flex flex-col relative z-10">
                       <div className="flex justify-between items-start mb-5">
-                        <div className="w-14 h-14 bg-board-subtle border-2 border-board-ink/80 rounded-xl flex items-center justify-center shadow-[3px_3px_0px_rgba(23,23,23,0.12)] group-hover:border-accent transition-colors duration-300">
+                        <div className="w-14 h-14 bg-board-subtle border-2 border-board-ink/80 rounded-xl flex items-center justify-center shadow-[3px_3px_0px_rgba(23,23,23,0.12)] group-hover:border-accent group-hover:-rotate-6 group-hover:scale-105 transition-all duration-300">
                           {getProjectIcon(project.id)}
                         </div>
                         <div className="flex gap-2.5">

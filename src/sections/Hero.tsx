@@ -131,18 +131,28 @@ export const Hero: React.FC = () => {
               Contact Me
             </motion.a>
 
-            {/* Handwritten whiteboard margin doodle arrow */}
+            {/* Handwritten whiteboard margin doodle arrow (self-drawing) */}
             <div className="hidden md:flex items-center gap-2 ml-3 text-board-muted font-hand text-xl select-none">
               <svg width="46" height="26" viewBox="0 0 46 26" fill="none" className="text-accent">
-                <path
+                <motion.path
                   d="M44 6C30 4 16 10 4 18M4 18L11 10M4 18L13 21"
                   stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 0.65, ease: 'easeOut' }}
                 />
               </svg>
-              <span className="-rotate-2">explore my work</span>
+              <motion.span
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 1.1 }}
+                className="-rotate-2"
+              >
+                explore my work
+              </motion.span>
             </div>
           </motion.div>
         </motion.div>

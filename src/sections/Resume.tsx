@@ -17,9 +17,13 @@ export const Resume: React.FC = () => {
             viewport={{ once: true }}
             className="sketch-card p-8 md:p-12 text-center"
           >
-            <div className="w-16 h-16 bg-accent-sticky border-2 border-board-ink rounded-2xl flex items-center justify-center mx-auto mb-6 text-board-ink shadow-[3px_3px_0px_#171717] -rotate-2">
+            <motion.div
+              whileHover={{ rotate: 4, scale: 1.08 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 16 }}
+              className="w-16 h-16 bg-accent-sticky border-2 border-board-ink rounded-2xl flex items-center justify-center mx-auto mb-6 text-board-ink shadow-[3px_3px_0px_#171717] -rotate-2"
+            >
               <FileText size={30} />
-            </div>
+            </motion.div>
             <h2 className="text-4xl md:text-5xl font-hand font-bold text-board-ink mb-4">Grab My Resume</h2>
             <p className="text-board-muted mb-8 max-w-2xl mx-auto text-lg">
               Looking for a formal overview? Here is my complete resume, highlighting my technical skills, educational background, and professional experience.
