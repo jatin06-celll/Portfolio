@@ -91,8 +91,37 @@ export const Hero: React.FC = () => {
             variants={itemVariants}
             className="text-5xl md:text-7xl font-bold text-board-ink mb-6 leading-tight"
           >
-            <span className="font-hand text-6xl md:text-8xl tracking-wide block">
-              {portfolioData.hero.name}
+            <span className="font-hand text-6xl md:text-8xl tracking-wide inline-block relative pb-2">
+              <span className="sr-only">{portfolioData.hero.name}</span>
+
+              {/* Continuous smooth handwriting wipe */}
+              <motion.span
+                aria-hidden="true"
+                className="inline-block overflow-hidden whitespace-nowrap pr-2"
+                initial={{ clipPath: 'inset(0 100% 0 0)' }}
+                animate={{ clipPath: 'inset(0 0% 0 0)' }}
+                transition={{ duration: 1.35, delay: 0.2, ease: [0.37, 0, 0.63, 1] }}
+              >
+                {portfolioData.hero.name}
+              </motion.span>
+
+              {/* Hand-drawn marker underline that sweeps across right after writing */}
+              <svg
+                viewBox="0 0 320 14"
+                fill="none"
+                aria-hidden="true"
+                className="w-full h-3.5 -mt-1 overflow-visible"
+              >
+                <motion.path
+                  d="M2 8.5C80 3.5 190 2.5 316 7.5"
+                  stroke="#2563eb"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.65, delay: 1.4, ease: 'easeOut' }}
+                />
+              </svg>
             </span>
             <span className="block mt-3 text-xl sm:text-2xl md:text-3xl font-sans font-semibold leading-snug text-board-ink">
               <span className="marker-highlight">{portfolioData.hero.headline}</span>
